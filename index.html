@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Big flavor, Kumasi energy. Explore the Aboude Fast Food menu and order delivery or pickup on WhatsApp.">
+  <title>Aboude Fast Food — Big flavor, Kumasi energy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #201b16;
+      --muted: #766f68;
+      --paper: #fbf8f3;
+      --white: #fffefa;
+      --red: #bd3928;
+      --red-dark: #982c20;
+      --gold: #eab858;
+      --line: #eae4da;
+      --green: #188a52;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 55px rgba(48, 35, 22, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body, button, input, select, textarea { font-family: var(--sans); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--red); font-size: .72rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .section { padding: 88px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 8px 0 0; font: 800 clamp(2rem, 4vw, 3rem)/1.08 var(--serif); letter-spacing: -.045em; }
+    .section-heading p { max-width: 390px; margin: 0; color: var(--muted); line-height: 1.7; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; padding: 0 22px; background: var(--red); color: white; font-size: .89rem; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .18s, background .18s, box-shadow .18s; }
+    .button:hover { transform: translateY(-2px); background: var(--red-dark); box-shadow: 0 8px 22px #bd392833; }
+    .button-light { background: white; color: var(--ink); }
+    .button-light:hover { background: #fff5e6; }
+    .button-outline { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .button-outline:hover { border-color: var(--ink); background: white; box-shadow: none; }
+    .button svg, .icon { width: 19px; height: 19px; flex: none; }
+
+    .announcement { padding: 9px 20px; background: var(--ink); color: #f8edda; text-align: center; font-size: .75rem; letter-spacing: .025em; }
+    .announcement strong { color: var(--gold); }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #eae4daaa; background: #fbf8f3ed; backdrop-filter: blur(16px); }
+    .nav { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { display: grid; width: 41px; height: 41px; place-items: center; border-radius: 14px 14px 14px 5px; background: var(--red); color: white; font: 800 1.32rem var(--serif); }
+    .brand-name { font-size: .92rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .brand-name span { display: block; margin-top: 4px; color: var(--muted); font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 31px; }
+    .nav-links a { color: #534c44; font-size: .84rem; font-weight: 700; text-decoration: none; transition: color .16s; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .cart-link { position: relative; display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid var(--line); border-radius: 50%; text-decoration: none; }
+    .cart-count { position: absolute; top: -4px; right: -3px; display: grid; min-width: 18px; height: 18px; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: var(--red); color: white; font-size: .62rem; font-weight: 800; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 1.25rem; cursor: pointer; }
+
+    .hero { position: relative; min-height: 600px; overflow: hidden; display: flex; align-items: center; background: #211810; color: white; }
+    .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, #17120def 0%, #17120db8 44%, #17120d17 100%), url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=2000&q=85") center 48%/cover; content: ""; }
+    .hero::after { position: absolute; right: -5%; bottom: -40%; width: 54vw; height: 54vw; border: 1px solid #ffffff1a; border-radius: 50%; content: ""; }
+    .hero-content { position: relative; z-index: 1; width: min(1140px, calc(100% - 48px)); margin: auto; padding: 85px 0 96px; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 9px; color: #f3d293; font-size: .77rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-kicker::before { width: 27px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 { max-width: 690px; margin: 22px 0 17px; font: 800 clamp(3.25rem, 7.4vw, 6.3rem)/.99 var(--serif); letter-spacing: -.065em; }
+    .hero h1 em { color: var(--gold); font-weight: 700; }
+    .hero-copy { max-width: 470px; margin: 0; color: #e5ded5; font-size: 1rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero-meta { display: flex; align-items: center; gap: 11px; margin-top: 35px; color: #f6eee4; font-size: .79rem; }
+    .stars { color: var(--gold); letter-spacing: .08em; }
+    .hero-meta span:last-child { color: #c7bcb0; }
+    .hero-note { position: absolute; right: max(24px, calc((100vw - 1140px)/2)); bottom: 32px; z-index: 2; color: #ffffffa8; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+    .perks { position: relative; z-index: 2; margin-top: -1px; background: white; }
+    .perks-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .perk { display: flex; align-items: center; gap: 15px; padding: 25px 30px; }
+    .perk + .perk { border-left: 1px solid var(--line); }
+    .perk-icon { display: grid; width: 43px; height: 43px; flex: none; place-items: center; border-radius: 14px; background: #fbf1df; font-size: 1.18rem; }
+    .perk strong { display: block; font-size: .85rem; }
+    .perk span { display: block; margin-top: 4px; color: var(--muted); font-size: .74rem; }
+
+    .menu-section { background: var(--paper); }
+    .menu-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; background: transparent; color: #61594f; font-size: .77rem; font-weight: 700; cursor: pointer; transition: all .16s; }
+    .filter:hover, .filter.active { border-color: var(--ink); background: var(--ink); color: white; }
+    .search { position: relative; width: min(260px, 100%); }
+    .search svg { position: absolute; top: 50%; left: 14px; width: 17px; height: 17px; color: #91877c; transform: translateY(-50%); }
+    .search input { width: 100%; height: 41px; border: 1px solid var(--line); border-radius: 999px; outline: 0; padding: 0 15px 0 40px; background: white; font-size: .78rem; }
+    .search input:focus { border-color: var(--red); box-shadow: 0 0 0 3px #bd39281c; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 19px; }
+    .product-card { min-width: 0; overflow: hidden; border: 1px solid #eee8df; border-radius: 17px; background: white; transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-image { position: relative; height: 188px; overflow: hidden; background: #ede5da; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .product-image.image-unavailable { display: grid; place-items: center; background: radial-gradient(ellipse at 70% 22%, #f6e8cd, transparent 39%), linear-gradient(145deg, #f1e4d1, #e6d3b9); }
+    .product-image.image-unavailable::after { color: #87633f; content: attr(data-fallback); font-size: 4.5rem; filter: drop-shadow(0 10px 12px #63472b1e); }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-tag { position: absolute; top: 12px; left: 12px; border-radius: 999px; padding: 6px 9px; background: #fffefaed; color: var(--ink); font-size: .64rem; font-weight: 800; }
+    .product-info { padding: 16px; }
+    .product-info h3 { margin: 0; font-size: .96rem; letter-spacing: -.025em; }
+    .product-info p { min-height: 40px; margin: 8px 0 14px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-size: .95rem; font-weight: 800; }
+    .add-button { display: inline-flex; min-height: 36px; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 0 12px; background: #f8eee0; color: var(--red-dark); font-size: .7rem; font-weight: 800; cursor: pointer; transition: background .15s; }
+    .add-button:hover { background: #f3dfc1; }
+    .add-button.added { background: #e6f2e9; color: #246740; }
+    .empty-results { grid-column: 1/-1; padding: 36px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
+    .menu-footnote { margin: 18px 0 0; color: var(--muted); font-size: .73rem; }
+
+    .promo-band { overflow: hidden; padding: 49px 0; background: #efe4d2; }
+    .promo-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .promo-copy { display: flex; align-items: center; gap: 21px; }
+    .promo-stamp { display: grid; width: 66px; height: 66px; flex: none; place-items: center; border: 1px dashed #ac8243; border-radius: 50%; color: #795726; font-size: 1.65rem; }
+    .promo-copy h2 { margin: 0 0 6px; font: 800 clamp(1.45rem, 3vw, 2rem)/1.15 var(--serif); }
+    .promo-copy p { margin: 0; color: #6f6458; font-size: .84rem; line-height: 1.5; }
+    .promo-code { flex: none; border: 1px dashed #ad8240; border-radius: 10px; padding: 13px 18px; color: #67491e; font-size: .86rem; font-weight: 800; letter-spacing: .12em; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; }
+    .about-photo { position: relative; min-height: 440px; overflow: hidden; border-radius: 18px; background: #b89b7b; }
+    .about-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .about-photo.image-unavailable { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #edcf9f, transparent 56%), linear-gradient(145deg, #79583e, #d6b17c); }
+    .about-photo.image-unavailable::before { content: attr(data-fallback); font-size: 6rem; }
+    .photo-caption { position: absolute; right: 18px; bottom: 18px; left: 18px; border: 1px solid #ffffff4d; border-radius: 12px; padding: 14px 16px; background: #211810c9; color: white; backdrop-filter: blur(8px); }
+    .photo-caption strong { display: block; font-family: var(--serif); font-size: 1.04rem; }
+    .photo-caption span { display: block; margin-top: 4px; color: #e3d8ca; font-size: .73rem; }
+    .about-copy h2 { margin: 10px 0 16px; font: 800 clamp(2.1rem, 4vw, 3.35rem)/1.08 var(--serif); letter-spacing: -.05em; }
+    .about-copy > p { color: var(--muted); font-size: .91rem; line-height: 1.8; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 24px 0 26px; }
+    .about-point { display: flex; align-items: center; gap: 9px; font-size: .78rem; font-weight: 700; }
+    .check { color: var(--green); font-weight: 900; }
+
+    .reviews-section { background: #f2ece3; }
+    .review-summary { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; }
+    .review-score { font: 800 2.5rem/1 var(--serif); }
+    .review-summary .stars { display: block; font-size: .9rem; }
+    .review-summary small { display: block; margin-top: 4px; color: var(--muted); font-size: .69rem; }
+    .review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .review-card { border: 1px solid #e9e1d6; border-radius: 15px; padding: 21px; background: var(--white); }
+    .review-card .stars { font-size: .78rem; }
+    .review-card blockquote { margin: 13px 0 18px; color: #494139; font: 700 1rem/1.55 var(--serif); }
+    .reviewer { display: flex; align-items: center; gap: 10px; }
+    .avatar { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #f2e6d5; color: #815a29; font-size: .7rem; font-weight: 800; }
+    .reviewer strong { display: block; font-size: .75rem; }
+    .reviewer span { display: block; margin-top: 2px; color: var(--muted); font-size: .66rem; }
+
+    .branches-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 20px; }
+    .branch-card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .branch-card.primary { display: grid; grid-template-columns: 1fr .9fr; }
+    .branch-image { position: relative; min-height: 275px; background: #d4c0a9; }
+    .branch-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .branch-image.image-unavailable { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 50%, #ead3ae, transparent 55%), linear-gradient(140deg, #92785d, #d7bc91); }
+    .branch-image.image-unavailable::before { content: attr(data-fallback); font-size: 4.5rem; }
+    .branch-detail { padding: 24px; }
+    .branch-label { color: var(--red); font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .branch-detail h3 { margin: 7px 0 12px; font: 800 1.48rem var(--serif); }
+    .branch-detail p { margin: 0 0 10px; color: var(--muted); font-size: .8rem; line-height: 1.7; }
+    .branch-detail .button { min-height: 39px; margin-top: 8px; padding-inline: 14px; font-size: .73rem; }
+    .branch-card.secondary { display: flex; min-height: 275px; flex-direction: column; justify-content: space-between; padding: 25px; background: var(--ink); color: white; }
+    .branch-card.secondary .branch-label { color: var(--gold); }
+    .branch-card.secondary p { color: #d1c7bb; }
+    .hours { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #ffffff2a; padding-top: 13px; color: #dfd4c6; font-size: .72rem; }
+
+    .order-section { padding-top: 25px; }
+    .order-panel { display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; border-radius: 20px; background: white; box-shadow: var(--shadow); }
+    .cart-content { padding: 30px; }
+    .cart-content h2 { margin: 0 0 7px; font: 800 1.75rem var(--serif); letter-spacing: -.035em; }
+    .cart-subtitle { margin: 0 0 20px; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .cart-empty { padding: 20px 0; color: var(--muted); font-size: .83rem; }
+    .cart-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 13px; border-top: 1px solid var(--line); padding: 13px 0; }
+    .cart-row strong { display: block; font-size: .8rem; }
+    .cart-row small { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; }
+    .quantity { display: flex; align-items: center; gap: 9px; }
+    .quantity button, .remove-item { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; }
+    .quantity button:hover, .remove-item:hover { border-color: var(--red); color: var(--red); }
+    .quantity span { min-width: 12px; font-size: .78rem; font-weight: 700; text-align: center; }
+    .remove-item { border: 0; color: var(--muted); font-size: .8rem; }
+    .cart-totals { border-top: 1px solid var(--line); padding-top: 13px; }
+    .total-line { display: flex; justify-content: space-between; margin: 9px 0; color: var(--muted); font-size: .78rem; }
+    .total-line.grand { margin-top: 13px; color: var(--ink); font-size: .96rem; font-weight: 800; }
+    .checkout-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 17px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: #4d463e; font-size: .7rem; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 9px; outline: 0; padding: 10px 11px; background: #fffefa; font-size: .77rem; }
+    .field textarea { resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); }
+    .checkout-button { width: 100%; margin-top: 13px; border-radius: 10px; }
+    .checkout-hint { margin: 10px 0 0; color: var(--muted); font-size: .68rem; line-height: 1.5; }
+    .order-aside { display: flex; flex-direction: column; justify-content: space-between; padding: 34px; background: #241b14; color: white; }
+    .order-aside .eyebrow { color: var(--gold); }
+    .order-aside h3 { margin: 12px 0; font: 800 clamp(1.7rem, 3vw, 2.5rem)/1.15 var(--serif); letter-spacing: -.04em; }
+    .order-aside > div > p { max-width: 300px; color: #d0c4b5; font-size: .82rem; line-height: 1.7; }
+    .order-benefits { display: grid; gap: 13px; margin: 24px 0; }
+    .order-benefit { display: flex; align-items: center; gap: 10px; color: #e4d9cc; font-size: .77rem; }
+    .order-benefit span:first-child { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #ffffff12; }
+    .spin-card { margin-top: 20px; border: 1px solid #e9dfd2; border-radius: 14px; padding: 19px; background: #fff9ee; }
+    .spin-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .spin-card h3 { margin: 0; font: 800 1.15rem var(--serif); }
+    .spin-card p { margin: 7px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+    .spin-result { min-height: 18px; margin-top: 10px !important; color: var(--red-dark) !important; font-weight: 700; }
+    .spin-button { flex: none; border: 0; border-radius: 999px; padding: 9px 13px; background: var(--gold); font-size: .7rem; font-weight: 800; cursor: pointer; }
+
+    .site-footer { margin-top: 65px; background: #17130f; color: white; }
+    .footer-main { display: grid; grid-template-columns: 1.4fr .8fr 1fr; gap: 50px; padding: 55px 0 42px; }
+    .footer-brand .brand { color: white; }
+    .footer-brand > p { max-width: 290px; margin: 16px 0 0; color: #b7ada1; font-size: .78rem; line-height: 1.7; }
+    .footer-column h3 { margin: 2px 0 17px; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
+    .footer-column a, .footer-column p { display: block; margin: 10px 0; color: #c3b9ae; font-size: .76rem; line-height: 1.7; text-decoration: none; }
+    .footer-column a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #ffffff1c; padding: 17px 0 22px; color: #94897d; font-size: .68rem; }
+
+    .chat-toggle { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: grid; width: 55px; height: 55px; place-items: center; border: 0; border-radius: 50%; background: var(--red); color: white; font-size: 1.3rem; box-shadow: 0 6px 23px #24160f45; cursor: pointer; transition: transform .2s; }
+    .chat-toggle:hover { transform: scale(1.06); }
+    .chat-panel { position: fixed; right: 24px; bottom: 91px; z-index: 40; display: none; width: 325px; max-width: calc(100vw - 32px); overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: white; box-shadow: 0 12px 45px #21181030; }
+    .chat-panel.open { display: block; animation: rise .18s ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .chat-header { display: flex; align-items: center; gap: 10px; padding: 14px; background: var(--ink); color: white; }
+    .chat-avatar { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--gold); color: var(--ink); }
+    .chat-header strong { display: block; font-size: .78rem; }
+    .chat-header span { display: block; margin-top: 3px; color: #d3c9bd; font-size: .65rem; }
+    .chat-close { margin-left: auto; border: 0; background: none; color: white; font-size: 1.2rem; cursor: pointer; }
+    .chat-messages { display: flex; height: 220px; flex-direction: column; gap: 9px; overflow-y: auto; padding: 13px; background: #fbf8f3; }
+    .chat-message { max-width: 90%; align-self: flex-start; border-radius: 11px 11px 11px 3px; padding: 9px 11px; background: white; color: #443d35; font-size: .74rem; line-height: 1.5; }
+    .chat-message.user { align-self: flex-end; border-radius: 11px 11px 3px 11px; background: #f2e5d2; }
+    .chat-form { display: flex; gap: 7px; padding: 10px; }
+    .chat-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 999px; outline: 0; padding: 9px 12px; font-size: .74rem; }
+    .chat-form button { width: 37px; border: 0; border-radius: 50%; background: var(--red); color: white; cursor: pointer; }
+    .mobile-cart { display: none; }
+
+    @media (max-width: 920px) {
+      .nav-links { gap: 17px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .about-grid { gap: 34px; }
+      .branches-grid { grid-template-columns: 1fr; }
+      .branch-card.secondary { min-height: 220px; }
+      .order-panel { grid-template-columns: 1fr; }
+      .order-aside { min-height: 300px; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 70px; }
+      .container { width: min(100% - 34px, 520px); }
+      .section { padding: 64px 0; }
+      .announcement { font-size: .68rem; }
+      .nav { min-height: 64px; gap: 10px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .brand-name { font-size: .82rem; }
+      .nav-links { position: absolute; top: 63px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 17px 14px; background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 5px; }
+      .nav-actions .button { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .hero { min-height: 550px; }
+      .hero::before { background-image: linear-gradient(90deg, #17120de8 0%, #17120db8 67%, #17120d65 100%), url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=80"); background-position: 57% center; }
+      .hero-content { width: min(100% - 36px, 520px); padding: 72px 0 80px; }
+      .hero h1 { font-size: clamp(3.2rem, 16vw, 5.2rem); }
+      .hero-copy { max-width: 365px; font-size: .91rem; }
+      .hero-note { display: none; }
+      .hero-meta { flex-wrap: wrap; font-size: .72rem; }
+      .perks-grid { grid-template-columns: 1fr; padding: 9px 0; }
+      .perk { padding: 13px 4px; }
+      .perk + .perk { border-top: 1px solid var(--line); border-left: 0; }
+      .perk-icon { width: 38px; height: 38px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 23px; }
+      .section-heading p { font-size: .82rem; }
+      .menu-toolbar { align-items: stretch; flex-direction: column-reverse; }
+      .search { width: 100%; }
+      .filters { gap: 7px; }
+      .filter { padding: 8px 12px; font-size: .72rem; }
+      .product-grid { gap: 11px; }
+      .product-image { height: clamp(120px, 36vw, 190px); }
+      .product-info { padding: 12px; }
+      .product-info h3 { font-size: .83rem; line-height: 1.35; }
+      .product-info p { min-height: 49px; margin: 6px 0 10px; font-size: .69rem; }
+      .price { font-size: .8rem; }
+      .add-button { min-height: 33px; padding-inline: 9px; font-size: .65rem; }
+      .product-tag { top: 8px; left: 8px; padding: 5px 7px; font-size: .58rem; }
+      .promo-band { padding: 34px 0; }
+      .promo-inner { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .promo-copy { align-items: flex-start; gap: 13px; }
+      .promo-stamp { width: 49px; height: 49px; font-size: 1.3rem; }
+      .promo-copy p { font-size: .77rem; }
+      .promo-code { margin-left: 62px; }
+      .about-grid { grid-template-columns: 1fr; gap: 27px; }
+      .about-photo { min-height: 320px; }
+      .about-copy h2 { font-size: 2.45rem; }
+      .about-points { gap: 12px 7px; }
+      .about-point { font-size: .7rem; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review-card { padding: 18px; }
+      .branch-card.primary { grid-template-columns: 1fr; }
+      .branch-image { min-height: 215px; }
+      .branch-detail { padding: 20px; }
+      .branch-card.secondary { min-height: 225px; padding: 21px; }
+      .order-section { padding-top: 0; }
+      .cart-content { padding: 22px 17px; }
+      .cart-row { grid-template-columns: 1fr auto auto; gap: 7px; }
+      .cart-row strong { font-size: .75rem; }
+      .quantity { gap: 6px; }
+      .quantity button { width: 25px; height: 25px; }
+      .order-aside { min-height: 330px; padding: 26px 22px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 29px 20px; padding: 40px 0 30px; }
+      .footer-brand { grid-column: 1/-1; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+      .chat-toggle { right: 17px; bottom: 76px; width: 49px; height: 49px; }
+      .chat-panel { right: 14px; bottom: 135px; }
+      .mobile-cart { position: fixed; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 8px 17px; background: #fffefaed; backdrop-filter: blur(12px); }
+      .mobile-cart-info { font-size: .73rem; font-weight: 800; }
+      .mobile-cart-info span { display: block; margin-top: 2px; color: var(--muted); font-size: .67rem; font-weight: 500; }
+      .mobile-cart .button { min-height: 39px; padding-inline: 17px; font-size: .75rem; }
+      .site-footer { margin-top: 45px; padding-bottom: 57px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Made fresh in Kumasi, served with love <span aria-hidden="true">✦</span> <strong>Delivery available daily, 9 am–11 pm</strong></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Aboude Fast Food home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">ABOUDE<span>Fast food · Kumasi</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#branches">Find us</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="#order" aria-label="View your cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21.5 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a class="button" href="#menu">Order food <span aria-hidden="true">→</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">Good food. Good people. Kumasi.</div>
+        <h1>A little joy<br>in every <em>bite.</em></h1>
+        <p class="hero-copy">The kind of food that brings everyone to the table. Find your favorite, and we’ll bring it straight to you.</p>
+        <div class="hero-actions">
+          <a class="button" href="#menu">Explore the menu <span aria-hidden="true">→</span></a>
+          <a class="button button-light" href="https://wa.me/233206775566?text=Hello%20Aboude!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+        <div class="hero-meta"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><strong>4.5 out of 5</strong><span>·</span><span>Kumasi locals love us</span></div>
+      </div>
+      <div class="hero-note">Fresh off the grill · Kumasi, Ghana</div>
+    </section>
+
+    <section class="perks" aria-label="What makes Aboude special">
+      <div class="container perks-grid">
+        <div class="perk"><span class="perk-icon" aria-hidden="true">♨</span><div><strong>Made fresh, every time</strong><span>Good ingredients. No shortcuts.</span></div></div>
+        <div class="perk"><span class="perk-icon" aria-hidden="true">⌁</span><div><strong>Delivered with care</strong><span>Hot at your door in 30–45 mins.</span></div></div>
+        <div class="perk"><span class="perk-icon" aria-hidden="true">♡</span><div><strong>A little something extra</strong><span>Earn points with every order.</span></div></div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Straight from our kitchen</span><h2>What sounds good?</h2></div>
+          <p>Comfort food, Kumasi favorites, and the kind of combos that turn lunch into a proper occasion.</p>
+        </div>
+        <div class="menu-toolbar">
+          <div class="filters" role="group" aria-label="Filter menu">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button class="filter" type="button" data-filter="combo" aria-pressed="false">Combos</button>
+            <button class="filter" type="button" data-filter="chicken" aria-pressed="false">Chicken</button>
+            <button class="filter" type="button" data-filter="pizza" aria-pressed="false">Pizza</button>
+            <button class="filter" type="button" data-filter="cheap" aria-pressed="false">Under GH₵100</button>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Find something delicious" aria-label="Search menu">
+          </label>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <p class="menu-footnote">All prices in Ghana cedis (GH₵). Prices shown are for dine-in and takeaway.</p>
+      </div>
+    </section>
+
+    <section class="promo-band">
+      <div class="container promo-inner">
+        <div class="promo-copy"><span class="promo-stamp" aria-hidden="true">✳</span><div><h2>Your first order deserves a little treat.</h2><p>Get 10% off your first order. Just mention the code when you message us.</p></div></div>
+        <div class="promo-code">ABOUDE10</div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="container about-grid">
+        <div class="about-photo" data-fallback="🍽️">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=85" alt="A freshly grilled meal made for sharing" loading="lazy">
+          <div class="photo-caption"><strong>Good food has a way of bringing us together.</strong><span>That’s what we’re here for, every single day.</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">A Kumasi kind of good</span>
+          <h2>Big flavor.<br>Made to share.</h2>
+          <p>At Aboude, we believe the best moments happen around good food. From a quick bite between errands to a table full of friends, we’re serving up generous portions and familiar favorites with a little extra love.</p>
+          <div class="about-points">
+            <div class="about-point"><span class="check">✓</span> Freshly prepared</div>
+            <div class="about-point"><span class="check">✓</span> Local favorites</div>
+            <div class="about-point"><span class="check">✓</span> Friendly service</div>
+            <div class="about-point"><span class="check">✓</span> Two Kumasi branches</div>
+          </div>
+          <a class="button button-outline" href="#branches">Come say hello <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Kind words from around Kumasi</span><h2>Don’t just take our word for it.</h2></div>
+          <div class="review-summary"><span class="review-score">4.5</span><span><span class="stars">★★★★★</span><small>Google reviews</small></span></div>
+        </div>
+        <div class="review-grid">
+          <article class="review-card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Best burger I’ve had in Kumasi. Legit! And the food is very affordable.”</blockquote><div class="reviewer"><span class="avatar">KA</span><span><strong>Kwame A.</strong><span>Aboude customer</span></span></div></article>
+          <article class="review-card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Their pizza is so tasty and the tangerine drink is really refreshing.”</blockquote><div class="reviewer"><span class="avatar">AS</span><span><strong>Ama S.</strong><span>Aboude customer</span></span></div></article>
+          <article class="review-card"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“If you want a quick bite, pass through. Great spot and always good food!”</blockquote><div class="reviewer"><span class="avatar">YB</span><span><strong>Yaw B.</strong><span>Aboude customer</span></span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="branches">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">Your table is waiting</span><h2>Find us in Kumasi.</h2></div>
+          <p>Drop by for a meal, or order ahead and pick it up. We’d love to see you.</p>
+        </div>
+        <div class="branches-grid">
+          <article class="branch-card primary">
+            <div class="branch-image" data-fallback="📍"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="A warm, welcoming restaurant dining room" loading="lazy"></div>
+            <div class="branch-detail"><span class="branch-label">Branch 01 · Amakom</span><h3>City Style Complex</h3><p>Baba Yara Stadium Road, Amakom<br>Near Ecobank Amakom, Kumasi</p><p>Open daily · 9:00 am – 11:00 pm</p><a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=6.677496,-1.603969" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="branch-card secondary">
+            <div><span class="branch-label">Branch 02 · Ahodwo TUC</span><h3>TUC Junction</h3><p>Ahodwo, across from Santinos<br>Kumasi–Ejisu Road, Kumasi</p></div>
+            <div><div class="hours"><span>Every day</span><strong>9:00 am – 11:00 pm</strong></div><a class="button button-light" href="https://wa.me/233206775566?text=Hi%20Aboude!%20Could%20you%20help%20me%20with%20your%20Ahodwo%20TUC%20branch%3F" target="_blank" rel="noopener noreferrer">Ask us about this branch <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="container">
+        <div class="order-panel">
+          <div class="cart-content">
+            <span class="eyebrow">The best part</span>
+            <h2>Your order, your way.</h2>
+            <p class="cart-subtitle">Add your favorites, tell us where to bring them, and we’ll take your order on WhatsApp.</p>
+            <div id="cartItems" aria-live="polite"></div>
+            <p id="checkoutError" role="alert" hidden style="margin:0 0 12px;color:#982c20;font-size:.78rem;font-weight:700">Add something from the menu to your order before checking out.</p>
+            <div class="cart-totals">
+              <div class="total-line"><span>Subtotal</span><strong id="subtotal">GH₵0.00</strong></div>
+              <div class="total-line"><span>Delivery <span id="deliveryLabel">(Kumasi)</span></span><strong id="deliveryFee">GH₵0.00</strong></div>
+              <div class="total-line grand"><span>Total</span><strong id="grandTotal">GH₵0.00</strong></div>
+            </div>
+            <form id="checkoutForm">
+              <div class="checkout-fields">
+                <div class="field"><label for="custName">Your name *</label><input id="custName" name="name" placeholder="e.g. Kwame Mensah" autocomplete="name" required></div>
+                <div class="field"><label for="custPhone">Phone number *</label><input id="custPhone" name="phone" type="tel" placeholder="e.g. 020 123 4567" autocomplete="tel" required></div>
+                <div class="field"><label for="orderType">Pickup or delivery?</label><select id="orderType" name="orderType"><option value="Delivery">Delivery · GH₵20</option><option value="Pickup">Pickup · Free</option></select></div>
+                <div class="field"><label for="branch">Choose a branch</label><select id="branch" name="branch"><option>Amakom · City Style Complex</option><option>Ahodwo TUC · TUC Junction</option></select></div>
+                <div class="field full" id="addressField"><label for="custAddress">Delivery location *</label><input id="custAddress" name="address" placeholder="e.g. KNUST, Ayeduase, Adum"></div>
+                <div class="field full"><label for="custNote">Anything else? (optional)</label><textarea id="custNote" name="note" rows="2" placeholder="An extra note for our kitchen?"></textarea></div>
+              </div>
+              <button class="button checkout-button" type="submit">Continue to WhatsApp <span aria-hidden="true">→</span></button>
+              <p class="checkout-hint">Your order opens in WhatsApp so you can review and send it directly to our team. Delivery fee is GH₵20 in Kumasi; pickup is free.</p>
+            </form>
+          </div>
+          <aside class="order-aside">
+            <div><span class="eyebrow">Let us handle dinner</span><h3>Something good is just around the corner.</h3><p>Choose delivery or pick up from your nearest branch. We’ll confirm everything with you over WhatsApp.</p>
+              <div class="order-benefits"><div class="order-benefit"><span>◷</span><span>30–45 min delivery in Kumasi</span></div><div class="order-benefit"><span>⌂</span><span>Free pickup at either branch</span></div><div class="order-benefit"><span>♡</span><span>Pay on delivery or by MoMo</span></div></div></div>
+            <div><span class="eyebrow">Questions? We’re right here.</span><p>Call or WhatsApp <a style="color:var(--gold);text-decoration:none" href="tel:+233206775566">+233 20 677 5566</a></p></div>
+          </aside>
+        </div>
+        <div class="spin-card">
+          <div class="spin-top"><div><span class="eyebrow">A little luck, on us</span><h3>Fancy a little surprise?</h3><p>Give the wheel a spin and see what you could tell us about with your next order.</p></div><button class="spin-button" id="spinButton" type="button">✳ Spin for a treat</button></div>
+          <p class="spin-result" id="spinResult" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="#"><span class="brand-mark">A</span><span class="brand-name">ABOUDE<span>Fast food · Kumasi</span></span></a><p>Generous portions, local favorites, and the kind of good food that brings people together. Proudly serving Kumasi.</p></div>
+      <div class="footer-column"><h3>Come on in</h3><a href="#menu">Explore the menu</a><a href="#story">Our story</a><a href="#reviews">What people say</a><a href="#branches">Find a branch</a></div>
+      <div class="footer-column"><h3>Say hello</h3><a href="https://wa.me/233206775566" target="_blank" rel="noopener noreferrer">WhatsApp · +233 20 677 5566</a><a href="tel:+233206775566">Call · +233 20 677 5566</a><a href="tel:+233503794921">Call · +233 50 379 4921</a><a href="https://instagram.com/aboudefastfoodltdgh" target="_blank" rel="noopener noreferrer">Instagram · @aboudefastfoodltdgh</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Aboude Fast Food · Kumasi, Ghana</span><span>Amakom · Ahodwo TUC · Open daily 9 am–11 pm</span></div>
+  </footer>
+
+  <button class="chat-toggle" id="chatToggle" type="button" aria-label="Chat with the Aboude assistant" aria-expanded="false">✳</button>
+  <section class="chat-panel" id="chatPanel" aria-label="Aboude assistant">
+    <div class="chat-header"><span class="chat-avatar">✳</span><span><strong>Aboude assistant</strong><span>Here to help you choose</span></span><button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message">Hi there! Ask me about our menu, delivery, opening hours, or today's promo.</div></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" aria-label="Message the assistant" placeholder="Ask us anything…" autocomplete="off"><button type="submit" aria-label="Send message">↑</button></form>
+  </section>
+  <div class="mobile-cart" id="mobileCart"><div class="mobile-cart-info"><span id="mobileCartCount">Your cart is empty</span><span id="mobileCartTotal">Add a favorite to get started</span></div><a class="button" href="#order">View order <span aria-hidden="true">→</span></a></div>
+
+  <script>
+    "use strict";
+    const WHATSAPP_NUMBER = "233206775566";
+    const MENU = [
+      { id: 1, name: "Shawarma Combo", price: 360.40, category: "combo", tag: "A crowd favorite", description: "Two shawarmas, two chips, two fruit juices.", image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80", fallback: "🌯", alt: "Freshly wrapped shawarma" },
+      { id: 2, name: "Two Burgers + Chips", price: 216.24, category: "combo", tag: "Made to share", description: "Two juicy burgers, golden chips, two fruit juices.", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80", fallback: "🍔", alt: "Juicy burger with fresh toppings" },
+      { id: 3, name: "Grilled Chicken + Jollof", price: 120.84, category: "chicken", tag: "", description: "Charcoal-grilled chicken and our spicy jollof rice.", image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80", fallback: "🍗", alt: "Grilled chicken and a generous meal" },
+      { id: 4, name: "Aboude Viral Pizza", price: 95, category: "pizza", tag: "From GH₵95", description: "Cheesy, crispy, and piled high with the good stuff.", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80", fallback: "🍕", alt: "Fresh cheese pizza with a crisp crust" },
+      { id: 5, name: "Spicy Wings + Jollof", price: 120.84, category: "chicken", tag: "A little kick", description: "Six chili-rush wings, grilled just right, with jollof.", image: "https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=800&q=80", fallback: "🍗", alt: "Glazed spicy chicken wings" },
+      { id: 6, name: "Fried Chicken + Jollof", price: 95.40, category: "chicken", tag: "", description: "Two crispy pieces with a hearty serving of jollof.", image: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80", fallback: "🍗", alt: "Crispy fried chicken" },
+      { id: 7, name: "French Fries", price: 31.80, category: "cheap", tag: "A little something", description: "Golden, crunchy chips. The perfect sidekick.", image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80", fallback: "🍟", alt: "Golden crispy french fries" },
+      { id: 8, name: "Aboude Special Mix Plate", price: 159, category: "chicken", tag: "The full experience", description: "Charcoal-grilled chicken, jollof, and all the extras.", image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=800&q=80", fallback: "🍽️", alt: "A colorful plate with grilled chicken and sides" }
+    ];
+    const cart = new Map();
+    let activeFilter = "all";
+    const money = value => `GH₵${value.toFixed(2)}`;
+    const productGrid = document.getElementById("productGrid");
+    document.querySelectorAll(".about-photo img, .branch-image img").forEach(image => {
+      image.addEventListener("error", () => {
+        image.parentElement.classList.add("image-unavailable");
+        image.remove();
+      }, { once: true });
+    });
+
+    function renderMenu() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const products = MENU.filter(item => {
+        const matchesFilter = activeFilter === "all" || activeFilter === item.category || (activeFilter === "cheap" && item.price < 100);
+        return matchesFilter && `${item.name} ${item.description} ${item.category}`.toLowerCase().includes(query);
+      });
+      if (!products.length) {
+        productGrid.innerHTML = '<p class="empty-results">No dishes found. Try another search or category.</p>';
+        return;
+      }
+      productGrid.innerHTML = products.map(item => `
+        <article class="product-card">
+          <div class="product-image" data-fallback="${item.fallback}">
+            <img src="${item.image}" alt="${item.alt}" loading="lazy">
+            ${item.tag ? `<span class="product-tag">${item.tag}</span>` : ""}
+          </div>
+          <div class="product-info">
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <div class="product-bottom"><span class="price">${money(item.price)}</span><button class="add-button" type="button" data-add="${item.id}" aria-label="Add ${item.name} to cart">+ Add</button></div>
+          </div>
+        </article>`).join("");
+      productGrid.querySelectorAll(".product-image img").forEach(image => {
+        image.addEventListener("error", () => {
+          image.parentElement.classList.add("image-unavailable");
+          image.remove();
+        }, { once: true });
+        if (image.complete && !image.naturalWidth) image.dispatchEvent(new Event("error"));
+      });
+    }
+
+    function renderCart() {
+      const entries = [...cart.entries()];
+      document.getElementById("checkoutError").hidden = true;
+      const count = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
+      const subtotal = entries.reduce((sum, [id, quantity]) => sum + MENU.find(item => item.id === id).price * quantity, 0);
+      const delivery = document.getElementById("orderType").value === "Delivery" && count ? 20 : 0;
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("mobileCartCount").textContent = count ? `${count} ${count === 1 ? "item" : "items"} in your order` : "Your cart is empty";
+      document.getElementById("mobileCartTotal").textContent = count ? `Total · ${money(subtotal + delivery)}` : "Add a favorite to get started";
+      document.getElementById("subtotal").textContent = money(subtotal);
+      document.getElementById("deliveryFee").textContent = money(delivery);
+      document.getElementById("grandTotal").textContent = money(subtotal + delivery);
+      document.getElementById("deliveryLabel").textContent = delivery ? "(Kumasi)" : "(free pickup)";
+      document.getElementById("cartItems").innerHTML = count ? entries.map(([id, quantity]) => {
+        const item = MENU.find(menuItem => menuItem.id === id);
+        return `<div class="cart-row">
+          <div><strong>${item.name}</strong><small>${money(item.price)} · ${money(item.price * quantity)}</small></div>
+          <div class="quantity" aria-label="${item.name} quantity">
+            <button type="button" data-qty="${id}" data-delta="-1" aria-label="Remove one ${item.name}">−</button>
+            <span>${quantity}</span>
+            <button type="button" data-qty="${id}" data-delta="1" aria-label="Add one ${item.name}">+</button>
+          </div>
+          <button class="remove-item" type="button" data-remove="${id}" aria-label="Remove ${item.name} from your order">×</button>
+        </div>`;
+      }).join("") : '<p class="cart-empty">Your order is waiting to happen. Pick something delicious from the menu above.</p>';
+    }
+
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const id = Number(button.dataset.add);
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
+      button.classList.add("added");
+      button.textContent = "✓ Added";
+      window.setTimeout(() => {
+        if (button.isConnected) {
+          button.classList.remove("added");
+          button.textContent = "+ Add";
+        }
+      }, 900);
+    });
+
+    document.getElementById("cartItems").addEventListener("click", event => {
+      const qtyButton = event.target.closest("[data-qty]");
+      const removeButton = event.target.closest("[data-remove]");
+      if (qtyButton) {
+        const id = Number(qtyButton.dataset.qty);
+        const nextQuantity = (cart.get(id) || 0) + Number(qtyButton.dataset.delta);
+        if (nextQuantity > 0) cart.set(id, nextQuantity);
+        else cart.delete(id);
+        renderCart();
+      }
+      if (removeButton) {
+        cart.delete(Number(removeButton.dataset.remove));
+        renderCart();
+      }
+    });
+
+    document.querySelector(".filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter").forEach(filter => {
+        const selected = filter === button;
+        filter.classList.toggle("active", selected);
+        filter.setAttribute("aria-pressed", String(selected));
+      });
+      renderMenu();
+    });
+    document.getElementById("searchInput").addEventListener("input", renderMenu);
+    document.getElementById("orderType").addEventListener("change", () => {
+      const delivery = document.getElementById("orderType").value === "Delivery";
+      document.getElementById("addressField").hidden = !delivery;
+      document.getElementById("custAddress").required = delivery;
+      renderCart();
+    });
+
+    document.getElementById("checkoutForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!cart.size) {
+        const error = document.getElementById("checkoutError");
+        error.hidden = false;
+        error.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const form = new FormData(event.currentTarget);
+      const type = form.get("orderType");
+      const subtotal = [...cart.entries()].reduce((sum, [id, quantity]) => sum + MENU.find(item => item.id === id).price * quantity, 0);
+      const delivery = type === "Delivery" ? 20 : 0;
+      const lines = [
+        "*NEW ORDER — ABOUDE FAST FOOD*",
+        "",
+        `Name: ${form.get("name")}`,
+        `Phone: ${form.get("phone")}`,
+        `Order type: ${type}`,
+        `Branch: ${form.get("branch")}`,
+        ...(type === "Delivery" ? [`Location: ${form.get("address")}`] : []),
+        ...(form.get("note") ? [`Note: ${form.get("note")}`] : []),
+        "",
+        "*ORDER*",
+        ...[...cart.entries()].map(([id, quantity]) => {
+          const item = MENU.find(menuItem => menuItem.id === id);
+          return `• ${item.name} × ${quantity} — ${money(item.price * quantity)}`;
+        }),
+        "",
+        `Subtotal: ${money(subtotal)}`,
+        `Delivery: ${money(delivery)}`,
+        `*TOTAL: ${money(subtotal + delivery)}*`
+      ];
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("spinButton").addEventListener("click", () => {
+      const prizes = [
+        "A little delivery on us — mention FREEDelivery when you order!",
+        "10% off your first order — mention ABOUDE10 on WhatsApp!",
+        "Free fries with your next order — mention FREEFRIES!",
+        "Nearly! Give it another spin next time."
+      ];
+      document.getElementById("spinResult").textContent = prizes[Math.floor(Math.random() * prizes.length)];
+    });
+
+    const chatPanel = document.getElementById("chatPanel");
+    function toggleChat() {
+      const open = !chatPanel.classList.contains("open");
+      chatPanel.classList.toggle("open", open);
+      document.getElementById("chatToggle").setAttribute("aria-expanded", String(open));
+      if (open) document.getElementById("chatInput").focus();
+    }
+    document.getElementById("chatToggle").addEventListener("click", toggleChat);
+    document.getElementById("chatClose").addEventListener("click", toggleChat);
+    document.getElementById("chatForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("chatInput");
+      const question = input.value.trim();
+      if (!question) return;
+      const messages = document.getElementById("chatMessages");
+      const userMessage = document.createElement("div");
+      userMessage.className = "chat-message user";
+      userMessage.textContent = question;
+      messages.appendChild(userMessage);
+
+      const text = question.toLowerCase();
+      let answer = "Looking for something specific? Browse our menu, or reach us on WhatsApp at +233 20 677 5566 and our team will be happy to help.";
+      if (/cheap|lowest|price|afford/.test(text)) answer = "Our French fries are GH₵31.80. The pizza starts at GH₵95, and the fried chicken with jollof is GH₵95.40.";
+      else if (/best|popular|recommend|favorite/.test(text)) answer = "The Shawarma Combo is a crowd favorite — two shawarmas, chips, and juices. Our grilled chicken and jollof is another local favorite!";
+      else if (/deliver|delivery|knust|adum|kumasi|address/.test(text)) answer = "We deliver across Kumasi for GH₵20, usually in 30–45 minutes. Pickup from either branch is free.";
+      else if (/promo|discount|code|offer/.test(text)) answer = "Mention ABOUDE10 on WhatsApp for 10% off your first order.";
+      else if (/hour|open|close|time/.test(text)) answer = "Both branches are open every day from 9:00 am to 11:00 pm.";
+      else if (/menu|food|eat|pizza|chicken|burger|shawarma/.test(text)) answer = "We have shawarma and burger combos, grilled and fried chicken, spicy wings, jollof, pizza, and crispy fries. Take a look at the menu above!";
+      else if (/hello|hi|hey/.test(text)) answer = "Hi there! Glad you stopped by. What sounds good today?";
+      const assistantMessage = document.createElement("div");
+      assistantMessage.className = "chat-message";
+      assistantMessage.textContent = answer;
+      messages.appendChild(assistantMessage);
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    });
+    document.getElementById("menuToggle").addEventListener("click", event => {
+      const links = document.getElementById("navLinks");
+      const open = links.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+      event.currentTarget.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      event.currentTarget.textContent = open ? "×" : "☰";
+    });
+    document.getElementById("navLinks").addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        document.getElementById("navLinks").classList.remove("open");
+        document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+        document.getElementById("menuToggle").setAttribute("aria-label", "Open navigation");
+        document.getElementById("menuToggle").textContent = "☰";
+      }
+    });
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
